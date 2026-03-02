@@ -1,14 +1,6 @@
 # Puissance 4 3D
 
-Un jeu de **Puissance 4** en 3D, jouable dans le navigateur, réalisé avec des technologies web de base.
-
----
-
-## C'est quoi le Puissance 4 ?
-
-Le Puissance 4 est un jeu de société à deux joueurs. Le but est simple : **aligner 4 jetons de sa couleur** avant l'adversaire, que ce soit horizontalement, verticalement ou en diagonale.
-
-Les joueurs jouent chacun leur tour en laissant tomber un jeton dans l'une des 7 colonnes d'une grille de 6 lignes.
+Un jeu de **Puissance 4** en 3D, jouable dans le navigateur, réalisé en html css et js avec utilisation de THREEJS pour la forme.
 
 ---
 
@@ -24,11 +16,7 @@ Les joueurs jouent chacun leur tour en laissant tomber un jeton dans l'une des 7
 
 ## Comment jouer ?
 
-1. Ouvre `index.html` dans ton navigateur
-2. **Clique sur une colonne** (ou utilise les boutons numérotés en bas) pour poser ton jeton
-3. Fais **glisser la souris** (clic maintenu) sur le plateau pour le faire pivoter en 3D
-4. Le bouton **⟳ Vue** remet le plateau à son angle de départ
-5. Le bouton **🔄 Rejouer** relance une nouvelle partie
+Ouvre `index.html` dans ton navigateur
 
 ---
 
