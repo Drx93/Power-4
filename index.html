@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Puissance 4 3D</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ====== EN-TÊTE ====================================== -->
+    <header>
+        <h1>⬡ PUISSANCE 4 3D</h1>
+        <div id="players">
+            <div class="player-tag active" id="tag-p1">
+                <div class="player-dot dot-red"></div> Joueur 1
+            </div>
+            <div class="player-tag" id="tag-p2">
+                <div class="player-dot dot-yellow"></div> Joueur 2
+            </div>
+        </div>
+        <button id="restart-btn">🔄 Rejouer</button>
+        <button id="reset-view-btn" title="Revenir à la vue par défaut">⟳ Vue</button>
+    </header>
+
+    <!-- ====== STATUT ======================================= -->
+    <div id="status-bar">🔴 Tour du Joueur 1</div>
+
+    <!-- ====== CANVAS THREE.JS ============================== -->
+    <div id="canvas-container">
+        <div id="column-hint">Colonne —</div>
+    </div>
+
+    <!-- ====== BOUTONS DE COLONNE (générés par JS) ========= -->
+    <div id="column-buttons"></div>
+
+    <!-- ====== OVERLAY FIN DE PARTIE ======================= -->
+    <div id="overlay">
+        <div id="overlay-box">
+            <h2 id="overlay-title">Victoire !</h2>
+            <p id="overlay-msg">Le Joueur 1 a gagné !</p>
+            <button id="overlay-restart">🔄 Rejouer</button>
+        </div>
+    </div>
+
+    <!-- ====== THREE.JS (CDN) + logique du jeu ============= -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="game.js"></script>
+
+</body>
+
+</html>
