@@ -1,0 +1,255 @@
+/* =========================================================
+   PUISSANCE 4 3D — Styles
+   ========================================================= */
+
+/* ---- Reset & typographie ---- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0d0d1a;
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* ---- Bandeau supérieur ---- */
+header {
+    width: 100%;
+    padding: 14px 24px;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(8px);
+    z-index: 10;
+}
+
+header h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #ff4e4e, #ffdf00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ---- Zone de statut ---- */
+#status-bar {
+    padding: 10px 24px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: center;
+    min-height: 42px;
+    transition: color 0.3s;
+}
+
+/* ---- Canvas Three.js ---- */
+#canvas-container {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    cursor: pointer;
+    user-select: none; /* Évite la sélection de texte pendant le drag */
+}
+
+/* Curseur "main fermée" pendant le drag */
+#canvas-container.dragging {
+    cursor: grabbing;
+}
+
+#canvas-container canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ---- Indicateur de colonne (survol) ---- */
+#column-hint {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 0.82rem;
+    pointer-events: none;
+    display: none;
+}
+
+/* ---- Boutons de colonne ---- */
+#column-buttons {
+    display: flex;
+    gap: 6px;
+    padding: 10px 0 8px;
+}
+
+.col-btn {
+    width: 46px;
+    height: 36px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.1s;
+}
+
+.col-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.col-btn:active {
+    transform: translateY(0);
+}
+
+/* ---- Boutons d'en-tête (Rejouer + Vue) ---- */
+#restart-btn,
+#reset-view-btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 50px;
+    color: #fff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+#restart-btn {
+    background: linear-gradient(135deg, #ff4e4e, #c0392b);
+    box-shadow: 0 4px 16px rgba(255, 78, 78, 0.35);
+}
+
+#reset-view-btn {
+    background: linear-gradient(135deg, #3a7bd5, #1e56a0);
+    box-shadow: 0 4px 16px rgba(58, 123, 213, 0.35);
+}
+
+#restart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px rgba(255, 78, 78, 0.5);
+}
+
+#reset-view-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px rgba(58, 123, 213, 0.5);
+}
+
+/* ---- Overlay de fin de partie ---- */
+#overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+}
+
+#overlay.active {
+    display: flex;
+}
+
+#overlay-box {
+    background: #1a1a2e;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    padding: 40px 60px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+#overlay-box h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #ff4e4e, #ffdf00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#overlay-box p {
+    font-size: 1.05rem;
+    color: #aaa;
+    margin-bottom: 28px;
+}
+
+#overlay-restart {
+    padding: 12px 36px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff4e4e, #c0392b);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(255, 78, 78, 0.4);
+    transition: transform 0.15s;
+}
+
+#overlay-restart:hover {
+    transform: scale(1.06);
+}
+
+/* ---- Indicateurs joueurs ---- */
+#players {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+
+.player-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    border: 2px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+}
+
+.player-tag.active {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.player-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+}
+
+.dot-red    { background: #ff4e4e; }
+.dot-yellow { background: #ffdf00; }
